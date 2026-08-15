@@ -23,38 +23,28 @@ working, tested code — not just listed on a resume.
 | Unit and integration tests | 26 Jest + Supertest tests, backend |
 
 ## Architecture
-job-tracker-api/
-├── backend/ # Node.js + Express + TypeScript + MySQL
-│ ├── src/
-│ │ ├── app.ts # Express app factory (testable, no server start)
-│ │ ├── server.ts # Entry point — starts the HTTP server
-│ │ ├── db.ts # MySQL connection pool
-│ │ ├── swagger.ts # OpenAPI spec config
-│ │ ├── types.ts # Shared TypeScript types
-│ │ ├── middleware/
-│ │ │ └── auth.ts # JWT verification middleware
-│ │ ├── controllers/
-│ │ │ ├── authController.ts
-│ │ │ └── applicationController.ts
-│ │ ├── routes/
-│ │ │ ├── authRoutes.ts # + Swagger JSDoc annotations
-│ │ │ └── applicationRoutes.ts # + Swagger JSDoc annotations
-│ │ └── tests/
-│ │ ├── auth.test.ts
-│ │ └── applications.test.ts
-│ ├── db/
-│ │ └── schema.sql # Run once to set up MySQL tables
-│ ├── .env.example
-│ ├── tsconfig.json
-│ ├── jest.config.js
-│ └── package.json
-├── frontend/ # React + TypeScript + Tailwind CSS (Vite)
-│ └── src/
-│ ├── api/client.ts # Axios client, auto-attaches JWT
-│ ├── context/AuthContext.tsx
-│ ├── components/ # StatusBadge, NewApplicationForm, ProtectedRoute
-│ └── pages/ # LoginPage, DashboardPage, ForgotPasswordPage, ResetPasswordPage
-└── screenshots/
+
+**Backend** (`backend/`) — Node.js + Express + TypeScript + MySQL
+- `src/app.ts` — Express app factory (testable, no server start)
+- `src/server.ts` — Entry point, starts the HTTP server
+- `src/db.ts` — MySQL connection pool
+- `src/swagger.ts` — OpenAPI spec config
+- `src/types.ts` — Shared TypeScript types
+- `src/middleware/auth.ts` — JWT verification middleware
+- `src/controllers/` — `authController.ts`, `applicationController.ts`
+- `src/routes/` — `authRoutes.ts`, `applicationRoutes.ts` (with Swagger JSDoc annotations)
+- `src/__tests__/` — `auth.test.ts`, `applications.test.ts`
+- `db/schema.sql` — run once to set up MySQL tables
+- `.env.example`, `tsconfig.json`, `jest.config.js`, `package.json`
+
+**Frontend** (`frontend/`) — React + TypeScript + Tailwind CSS (Vite)
+- `src/api/client.ts` — Axios client, auto-attaches JWT
+- `src/context/AuthContext.tsx` — auth state management
+- `src/components/` — `StatusBadge`, `NewApplicationForm`, `ProtectedRoute`
+- `src/pages/` — `LoginPage`, `DashboardPage`, `ForgotPasswordPage`, `ResetPasswordPage`
+
+**Screenshots** — `screenshots/`
+
 ## Features
 
 - **JWT authentication** — register/login, bcrypt-hashed passwords, protected routes
