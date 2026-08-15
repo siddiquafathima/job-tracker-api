@@ -1,0 +1,8 @@
+module.exports = {
+  preset: "ts-jest",
+  testEnvironment: "node",
+  testMatch: ["**/__tests__/**/*.test.ts"],
+  setupFiles: ["<rootDir>/jest.setup.ts"],
+  verbose: true,
+  testTimeout: 10000,
+};
